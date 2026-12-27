@@ -50,7 +50,7 @@ export const strings = {
     loyaltyIntro: "بطاقتك في جوالك، بدون تطبيق وبدون تسجيل.",
     loyaltyCard: "بطاقة الولاء",
     stampsLabel: (n, total) => `${n} من ${total} أختام`,
-    reward: "مشروب مجاني",
+    remaining: (n) => (n === 1 ? "باقي ختم واحد على مشروبك المجاني" : n === 2 ? "باقي ختمان على مشروبك المجاني" : `باقي ${n} أختام على مشروبك المجاني`),
     loyaltySteps: [
       ["أضف البطاقة", "إلى Apple Wallet أو Google Wallet بضغطة."],
       ["اعرض الرمز", "امسح رمز QR عند الكاشير مع كل طلب."],
@@ -111,7 +111,7 @@ export const strings = {
     loyaltyIntro: "Your card lives in your phone. No app, no sign-up.",
     loyaltyCard: "Loyalty card",
     stampsLabel: (n, total) => `${n} of ${total} stamps`,
-    reward: "Free drink",
+    remaining: (n) => (n === 1 ? "1 more for a free drink" : `${n} more for a free drink`),
     loyaltySteps: [
       ["Add the card", "To Apple Wallet or Google Wallet in one tap."],
       ["Show the code", "Scan the QR code at the counter with each order."],
@@ -125,4 +125,5 @@ export const strings = {
 };
 
 const fmt = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const formatPrice = (n) => fmt.format(n);
+const fmtWhole = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+export const formatPrice = (n) => (Number.isInteger(Math.round(n * 100) / 100) ? fmtWhole : fmt).format(n);

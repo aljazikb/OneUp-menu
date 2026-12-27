@@ -1,7 +1,8 @@
 import { useState } from "react";
 import logo from "../assets/menu/logo.webp";
 
-const TOTAL = 8;
+const STAMPS = 7; // the 8th drink is free
+const TOTAL = STAMPS + 1;
 const FILLED = 5;
 
 // Decorative QR-like pattern (not a real code).
@@ -55,7 +56,7 @@ export function WalletCard({ t }) {
         <p className="ms-auto text-xs font-medium text-white/80">{t.loyaltyCard}</p>
       </div>
 
-      <div className="relative mt-5 grid grid-cols-8 gap-1.5" role="img" aria-label={t.stampsLabel(FILLED, TOTAL)}>
+      <div className="relative mt-5 grid grid-cols-8 gap-1.5" role="img" aria-label={`${t.stampsLabel(FILLED, STAMPS)}. ${t.remaining(STAMPS - FILLED)}`}>
         {Array.from({ length: TOTAL }, (_, i) => {
           const filled = i < FILLED;
           const reward = i === TOTAL - 1;
@@ -75,9 +76,9 @@ export function WalletCard({ t }) {
 
       <div className="relative mt-5 flex items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] text-white/60" dir="auto">{t.stampsLabel(FILLED, TOTAL)}</p>
+          <p className="text-[11px] text-white/60" dir="auto">{t.stampsLabel(FILLED, STAMPS)}</p>
           <p className="mt-1 inline-block rounded-full bg-berry-500 px-2.5 py-1 text-[11px] font-semibold" dir="auto">
-            {t.reward}: {TOTAL - FILLED}
+            {t.remaining(STAMPS - FILLED)}
           </p>
         </div>
         <div className="size-[76px] shrink-0 rounded-lg bg-white p-1.5">
