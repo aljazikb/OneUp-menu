@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categories, items } from "./data/menu";
 import { strings } from "./i18n";
 import Hero from "./component/Hero";
@@ -18,19 +18,9 @@ const initialLang = () => {
   }
 };
 
-const normalize = (s) =>
-  s
-    .toLowerCase()
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي")
-    .replace(/[\u064B-\u0652]/g, "")
-    .trim();
-
 function App() {
   const [lang, setLang] = useState(initialLang);
   const [active, setActive] = useState(categories[0].id);
-  const [query, setQuery] = useState("");
   const [cart, setCart] = useState({});
   const [bump, setBump] = useState(0);
   const [openItem, setOpenItem] = useState(null);
@@ -52,15 +42,8 @@ function App() {
     }
   }, [lang]);
 
-  const q = normalize(query);
-  const results = useMemo(
-    () => (q ? items.filter((i) => normalize(i.name.ar).includes(q) || normalize(i.name.en).includes(q)) : []),
-    [q]
-  );
-
   // Highlight the tab of the section in view.
   useEffect(() => {
-    if (q) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -84,10 +67,9 @@ function App() {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [q]);
+  }, []);
 
   const selectCategory = (id) => {
-    setQuery("");
     setActive(id);
     scrollingTo.current = id;
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
@@ -138,47 +120,12 @@ function App() {
     <div className="mx-auto min-h-dvh max-w-xl bg-lilac-50 sm:shadow-[0_0_60px_-20px_rgb(74_46_115/0.25)]">
       <Hero t={t} onToggleLang={() => setLang((l) => (l === "ar" ? "en" : "ar"))} />
 
-      <div className="px-5 pt-5">
-        <label className="relative block">
-          <span className="sr-only">{t.search}</span>
-          <svg viewBox="0 0 24 24" className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-plum-700/60" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.search}
-            enterKeyHint="search"
-            className="h-12 w-full rounded-2xl bg-white ps-12 pe-4 text-[16px] text-plum-950 shadow-sm ring-1 ring-plum-900/10 transition placeholder:text-plum-700/50 focus:outline-none focus:ring-2 focus:ring-plum-600"
-          />
-        </label>
-      </div>
+      <div className="h-3" aria-hidden="true" />
 
-      {!q && <CategoryTabs categories={categories} active={active} lang={lang} t={t} onSelect={selectCategory} />}
+      <CategoryTabs categories={categories} active={active} lang={lang} t={t} onSelect={selectCategory} />
 
       <main className="px-5 pt-2">
-        {q ? (
-          <section aria-live="polite" className="pt-4">
-            <h2 className="mb-3 text-lg font-bold text-plum-900">{t.results}</h2>
-            {results.length ? (
-              renderGrid(results)
-            ) : (
-              <div className="rounded-3xl bg-white px-6 py-10 text-center ring-1 ring-plum-900/5">
-                <p className="text-plum-700/80">{t.noResults(query.trim())}</p>
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  className="mt-4 rounded-full bg-lilac-100 px-5 py-2.5 text-sm font-semibold text-plum-800 transition hover:bg-lilac-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum-600"
-                >
-                  {t.clearSearch}
-                </button>
-              </div>
-            )}
-          </section>
-        ) : (
-          categories.map((c) => {
+        {categories.map((c) => {
             const list = items.filter((i) => i.category === c.id);
             return (
               <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-16 pt-5">
@@ -189,8 +136,7 @@ function App() {
                 {renderGrid(list)}
               </section>
             );
-          })
-        )}
+          })}
       </main>
 
       <Footer t={t} />

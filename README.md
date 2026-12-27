@@ -8,7 +8,6 @@ It allows customers to easily browse drinks and food items online using their ph
 - Mobile-first design in the 1UP brand colours
 - Arabic (RTL) and English, with one tap to switch
 - Sticky category tabs that follow the section you scroll to
-- Menu search (Arabic and English)
 - Item details sheet with photo, description, calories and price
 - Order basket with quantities and total, to show the cashier
 - Optimised WebP images, lazy loading and fixed image sizes (no layout shift)
