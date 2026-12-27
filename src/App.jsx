@@ -60,17 +60,29 @@ function App() {
   // Highlight the tab of the section in view.
   useEffect(() => {
     if (q) return;
-    const sections = categories.map((c) => document.getElementById(c.id)).filter(Boolean);
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (scrollingTo.current) return;
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-80px 0px -55% 0px" }
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (scrollingTo.current) return;
+      let current = categories[0].id;
+      for (const c of categories) {
+        const el = document.getElementById(c.id);
+        if (el && el.getBoundingClientRect().top <= 140) current = c.id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = categories[categories.length - 1].id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, [q]);
 
   const selectCategory = (id) => {

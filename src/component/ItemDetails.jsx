@@ -8,8 +8,14 @@ function ItemDetails({ item, lang, t, inCart, onConfirm }) {
   return (
     <div className="flex min-h-0 flex-col">
       <div className="overflow-y-auto">
-        <div className="mx-4 mt-3 overflow-hidden rounded-3xl bg-lilac-100">
-          <img src={item.img} alt={item.name[lang]} width="480" height="480" className="aspect-[4/3] w-full object-cover sm:aspect-square" />
+        <div className="mt-3 px-4">
+          <img
+            src={item.img}
+            alt={item.name[lang]}
+            width="480"
+            height="480"
+            className="mx-auto aspect-square max-h-[44dvh] w-full max-w-[44dvh] rounded-3xl bg-lilac-100 object-cover"
+          />
         </div>
         <div className="px-6 pb-4 pt-5">
           <h2 className="text-2xl font-bold text-plum-950">{item.name[lang]}</h2>
