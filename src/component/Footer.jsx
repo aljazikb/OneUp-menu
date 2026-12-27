@@ -1,9 +1,18 @@
-import Tag from "./Tag";
-
-function Footer() {
+function Footer({ t }) {
   return (
-    <footer className="bg-purple-900 text-white text-center py-4 mt-auto ">
-      <Tag />
+    <footer className="mt-10 px-5 pb-32 pt-6 text-center">
+      <p className="text-xs text-plum-700/60">© {new Date().getFullYear()} 1UP Cafe &amp; Roastery</p>
+      <p className="mt-2 text-xs text-plum-700/70" dir="ltr">
+        {t.builtBy}{" "}
+        <a
+          href="https://wam-cafe.vercel.app"
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-plum-800 underline decoration-lilac-300 underline-offset-4 transition hover:decoration-plum-800"
+        >
+          Wam Tech
+        </a>
+      </p>
     </footer>
   );
 }

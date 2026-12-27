@@ -1,22 +1,102 @@
 @import "tailwindcss";
 
-html, body {
-  @apply w-screen h-screen overflow-x-hidden;
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --color-plum-950: #241536;
+  --color-plum-900: #36204f;
+  --color-plum-800: #4a2e73;
+  --color-plum-700: #5e3d8f;
+  --color-plum-600: #6f4ea1;
+  --color-lilac-300: #d9c2e3;
+  --color-lilac-200: #e9dcf0;
+  --color-lilac-100: #f4edf8;
+  --color-lilac-50: #faf7fc;
+  --color-berry-500: #d6458f;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
 }
-html, body, #root {
-  @apply w-screen h-screen m-0 p-0;
-}
-.photoBackground {
-  background-image: url('./photooneupLogo.jpg');
-  background-size: cover;
-  background-position: center;
-  min-height: 100vh;
-  width: 100vw;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  direction: ltr;
-   font-family: "IBM Plex Sans Arabic", sans-serif;
-  font-weight: 500;
-  font-style: normal;
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-lilac-50);
+  color: var(--color-plum-950);
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom sheet built on <dialog> */
+dialog.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 32rem;
+  max-height: 92dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+dialog.sheet::backdrop {
+  background: rgb(36 21 54 / 0.55);
+  animation: fade-in 0.25s ease both;
+}
+dialog.sheet[open] .sheet-panel {
+  animation: sheet-up 0.38s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+dialog.sheet.closing .sheet-panel {
+  animation: sheet-down 0.22s ease-in both;
+}
+dialog.sheet.closing::backdrop {
+  animation: fade-out 0.22s ease-in both;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes sheet-down {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  dialog.sheet::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
