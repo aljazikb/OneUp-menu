@@ -36,6 +36,7 @@ function App() {
   const [openItem, setOpenItem] = useState(null);
   const [lastItem, setLastItem] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
+  const [cartSession, setCartSession] = useState(0);
   const scrollingTo = useRef(null);
   const scrollTimer = useRef(null);
   const t = strings[lang];
@@ -194,7 +195,10 @@ function App() {
 
       <Footer t={t} />
 
-      <CartBar count={count} total={total} t={t} bump={bump} onOpen={() => setCartOpen(true)} />
+      <CartBar count={count} total={total} t={t} bump={bump} onOpen={() => {
+          setCartSession((n) => n + 1);
+          setCartOpen(true);
+        }} />
 
       <Sheet open={!!openItem} onClose={() => setOpenItem(null)} label={lastItem?.name[lang] ?? ""} closeLabel={t.close}>
         {lastItem && (
@@ -215,13 +219,14 @@ function App() {
 
       <Sheet open={cartOpen} onClose={() => setCartOpen(false)} label={t.yourOrder} closeLabel={t.close}>
         <CartDetails
+          key={cartSession}
           lines={lines}
           total={total}
           count={count}
           lang={lang}
           t={t}
           onSetQty={setQty}
-          onClear={() => {
+          onDone={() => {
             setCart({});
             setCartOpen(false);
           }}
