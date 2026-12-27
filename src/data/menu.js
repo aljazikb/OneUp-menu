@@ -11,9 +11,9 @@ import icedChocolate from "../assets/menu/iced-chocolate.webp";
 import caramelMochato from "../assets/menu/caramel-mochato.webp";
 
 export const categories = [
-  { id: "coffee", ar: "القهوة", en: "Coffee", icon: "☕" },
-  { id: "drinks", ar: "المشروبات", en: "Drinks", icon: "🥤" },
-  { id: "desserts", ar: "الحلويات", en: "Desserts", icon: "🍪" },
+  { id: "coffee", ar: "القهوة", en: "Coffee" },
+  { id: "drinks", ar: "المشروبات", en: "Drinks" },
+  { id: "desserts", ar: "الحلويات", en: "Desserts" },
 ];
 
 export const items = [

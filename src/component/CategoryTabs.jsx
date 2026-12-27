@@ -29,7 +29,6 @@ function CategoryTabs({ categories, active, lang, t, onSelect }) {
                     : "bg-white text-plum-800 ring-1 ring-plum-900/10 hover:bg-lilac-100"
                 }`}
               >
-                <span aria-hidden="true">{c.icon}</span>
                 {c[lang]}
               </a>
             </li>
