@@ -34,7 +34,7 @@ function ItemCard({ item, lang, t, qty, onOpen, onAdd, index }) {
         </span>
         <span className="flex flex-1 flex-col px-3.5 pb-14 pt-3">
           <span className="text-[15px] font-semibold leading-snug text-plum-950">{name}</span>
-          <span className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-plum-700/70">{item.desc[lang]}</span>
+          {item.desc && <span className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-plum-700/70">{item.desc[lang]}</span>}
         </span>
       </button>
 
@@ -42,9 +42,11 @@ function ItemCard({ item, lang, t, qty, onOpen, onAdd, index }) {
         <span className="leading-none">
           <span className="text-[17px] font-bold text-plum-900 tabular-nums">{formatPrice(item.price)}</span>
           <span className="ms-1 text-[11px] font-medium text-plum-700/70">{t.currency}</span>
-          <span className="mt-1 block text-[11px] text-plum-700/60">
-            {item.cal} {t.cal}
-          </span>
+          {item.cal != null && (
+            <span className="mt-1 block text-[11px] text-plum-700/60">
+              {item.cal} {t.cal}
+            </span>
+          )}
         </span>
         <button
           type="button"

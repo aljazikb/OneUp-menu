@@ -9,7 +9,8 @@ It allows customers to easily browse drinks and food items online using their ph
 - Arabic (RTL) and English, with one tap to switch
 - Sticky category tabs that follow the section you scroll to
 - Item details sheet with photo, description, calories and price
-- Order basket with quantities and total, to show the cashier
+- Order from the basket: name, table or pickup, pay at the counter (card or cash)
+- Loyalty card section (Apple Wallet / Google Wallet demo)
 - Optimised WebP images, lazy loading and fixed image sizes (no layout shift)
 - Accessible: keyboard focus, screen reader labels, reduced motion support
 

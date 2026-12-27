@@ -4,6 +4,8 @@ import { strings } from "./i18n";
 import Hero from "./component/Hero";
 import CategoryTabs from "./component/CategoryTabs";
 import ItemCard from "./component/ItemCard";
+import ItemRow from "./component/ItemRow";
+import { LoyaltyBanner, LoyaltyDetails } from "./component/Loyalty";
 import Sheet from "./component/Sheet";
 import ItemDetails from "./component/ItemDetails";
 import CartBar from "./component/CartBar";
@@ -27,6 +29,7 @@ function App() {
   const [lastItem, setLastItem] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartSession, setCartSession] = useState(0);
+  const [loyaltyOpen, setLoyaltyOpen] = useState(false);
   const scrollingTo = useRef(null);
   const scrollTimer = useRef(null);
   const t = strings[lang];
@@ -99,28 +102,32 @@ function App() {
     setOpenItem(item);
   };
 
-  const renderGrid = (list, offset = 0) => (
-    <ul className="grid grid-cols-2 gap-3.5">
-      {list.map((item, i) => (
-        <ItemCard
-          key={`${lang}-${item.id}`}
-          item={item}
-          lang={lang}
-          t={t}
-          qty={cart[item.id] || 0}
-          onOpen={openDetails}
-          onAdd={addOne}
-          index={i + offset}
-        />
-      ))}
-    </ul>
-  );
+  const renderList = (list) => {
+    const props = (item, i) => ({ item, lang, t, qty: cart[item.id] || 0, onOpen: openDetails, onAdd: addOne, index: i });
+    if (list.every((i) => i.img)) {
+      return (
+        <ul className="grid grid-cols-2 gap-3.5">
+          {list.map((item, i) => (
+            <ItemCard key={`${lang}-${item.id}`} {...props(item, i)} />
+          ))}
+        </ul>
+      );
+    }
+    return (
+      <ul className="divide-y divide-lilac-200 overflow-hidden rounded-3xl bg-white p-1 shadow-[0_6px_24px_-14px_rgb(74_46_115/0.45)] ring-1 ring-plum-900/5">
+        {list.map((item, i) => (
+          <ItemRow key={`${lang}-${item.id}`} {...props(item, i)} />
+        ))}
+      </ul>
+    );
+  };
 
   return (
     <div className="mx-auto min-h-dvh max-w-xl bg-lilac-50 sm:shadow-[0_0_60px_-20px_rgb(74_46_115/0.25)]">
       <Hero t={t} onToggleLang={() => setLang((l) => (l === "ar" ? "en" : "ar"))} />
 
-      <div className="h-3" aria-hidden="true" />
+      <LoyaltyBanner t={t} onOpen={() => setLoyaltyOpen(true)} />
+      <div className="h-2" aria-hidden="true" />
 
       <CategoryTabs categories={categories} active={active} lang={lang} t={t} onSelect={selectCategory} />
 
@@ -133,7 +140,7 @@ function App() {
                   {c[lang]}
                   <span className="text-sm font-medium text-plum-700/50 tabular-nums">{list.length}</span>
                 </h2>
-                {renderGrid(list)}
+                {renderList(list)}
               </section>
             );
           })}
@@ -161,6 +168,10 @@ function App() {
             }}
           />
         )}
+      </Sheet>
+
+      <Sheet open={loyaltyOpen} onClose={() => setLoyaltyOpen(false)} label={t.loyaltyTitle} closeLabel={t.close}>
+        <LoyaltyDetails key={loyaltyOpen ? "open" : "closed"} t={t} />
       </Sheet>
 
       <Sheet open={cartOpen} onClose={() => setCartOpen(false)} label={t.yourOrder} closeLabel={t.close}>

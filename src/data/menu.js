@@ -1,119 +1,41 @@
+// Matches 1UP's printed menu. All prices include VAT.
+import blackSmall from "../assets/menu/black-coffee-small.webp";
+import blackLarge from "../assets/menu/black-coffee-large.webp";
+import coffeeBox from "../assets/menu/coffee-box.webp";
 import cookie from "../assets/menu/cookie.webp";
+import crunchy from "../assets/menu/crunchy-chocolate.webp";
 import chocPudding from "../assets/menu/choc-pudding.webp";
 import frenchToast from "../assets/menu/french-toast.webp";
-import blackLarge from "../assets/menu/black-coffee-large.webp";
-import blackSmall from "../assets/menu/black-coffee-small.webp";
-import crunchy from "../assets/menu/crunchy-chocolate.webp";
-import strawberryMatcha from "../assets/menu/strawberry-matcha.webp";
-import blueberryMatcha from "../assets/menu/blueberry-matcha.webp";
-import latte from "../assets/menu/latte.webp";
-import icedChocolate from "../assets/menu/iced-chocolate.webp";
-import caramelMochato from "../assets/menu/caramel-mochato.webp";
+import crunchyBox from "../assets/menu/crunchy-box.webp";
 
 export const categories = [
   { id: "coffee", ar: "القهوة", en: "Coffee" },
-  { id: "drinks", ar: "المشروبات", en: "Drinks" },
-  { id: "desserts", ar: "الحلويات", en: "Desserts" },
+  { id: "cold", ar: "بارد", en: "Cold" },
+  { id: "sweets", ar: "الحلى", en: "Sweets" },
+  { id: "beans", ar: "محاصيل البن", en: "Coffee Crops" },
 ];
 
+const hotCold = { ar: "حار أو بارد", en: "Hot or cold" };
+const beans = { ar: "250 جرام", en: "250 g" };
+
 export const items = [
-  {
-    id: 4,
-    category: "coffee",
-    name: { ar: "قهوة سوداء، كبير", en: "Black Coffee, Large" },
-    desc: { ar: "من محمصتنا، تُقدَّم حارة أو باردة", en: "From our roastery, served hot or iced" },
-    cal: 3,
-    price: 6.9,
-    img: blackLarge,
-  },
-  {
-    id: 5,
-    category: "coffee",
-    name: { ar: "قهوة سوداء، صغير", en: "Black Coffee, Small" },
-    desc: { ar: "من محمصتنا، تُقدَّم حارة أو باردة", en: "From our roastery, served hot or iced" },
-    cal: 2,
-    price: 4.9,
-    img: blackSmall,
-  },
-  {
-    id: 9,
-    category: "coffee",
-    name: { ar: "لاتيه", en: "Latte" },
-    desc: { ar: "إسبريسو مع حليب ناعم", en: "Espresso with smooth milk" },
-    cal: 70,
-    price: 13.99,
-    img: latte,
-  },
-  {
-    id: 11,
-    category: "coffee",
-    name: { ar: "كراميل موكاتو", en: "Caramel Mochato" },
-    desc: { ar: "إسبريسو وحليب مع صوص الكراميل", en: "Espresso and milk with caramel sauce" },
-    cal: 70,
-    price: 16.99,
-    img: caramelMochato,
-  },
-  {
-    id: 7,
-    category: "drinks",
-    name: { ar: "ماتشا فراولة", en: "Strawberry Matcha" },
-    desc: { ar: "ماتشا وحليب فوق طبقة فراولة", en: "Matcha and milk over a strawberry layer" },
-    cal: 70,
-    price: 24.99,
-    img: strawberryMatcha,
-  },
-  {
-    id: 8,
-    category: "drinks",
-    name: { ar: "ماتشا توت", en: "Blueberry Matcha" },
-    desc: { ar: "ماتشا وحليب فوق طبقة توت أزرق", en: "Matcha and milk over a blueberry layer" },
-    cal: 70,
-    price: 24.99,
-    img: blueberryMatcha,
-  },
-  {
-    id: 10,
-    category: "drinks",
-    name: { ar: "آيس تشوكلت", en: "Iced Chocolate" },
-    desc: { ar: "شوكولاتة باردة مع الحليب والثلج", en: "Cold chocolate with milk and ice" },
-    cal: 70,
-    price: 13.99,
-    img: icedChocolate,
-  },
-  {
-    id: 1,
-    category: "desserts",
-    name: { ar: "كوكيز", en: "Cookie" },
-    desc: { ar: "كوكيز بقطع الشوكولاتة، طري من الداخل", en: "Chocolate chip cookie, soft inside" },
-    cal: 501,
-    price: 9.9,
-    img: cookie,
-  },
-  {
-    id: 2,
-    category: "desserts",
-    name: { ar: "بودينق الشوكولاتة", en: "Chocolate Pudding" },
-    desc: { ar: "بودينق غني بصوص الشوكولاتة", en: "Rich pudding with chocolate sauce" },
-    cal: 119,
-    price: 11.99,
-    img: chocPudding,
-  },
-  {
-    id: 3,
-    category: "desserts",
-    name: { ar: "فرنش توست", en: "French Toast" },
-    desc: { ar: "توست محمّر بصوص الشوكولاتة", en: "Golden toast with chocolate sauce" },
-    cal: 640,
-    price: 15.99,
-    img: frenchToast,
-  },
-  {
-    id: 6,
-    category: "desserts",
-    name: { ar: "كرانشي شوكولاتة", en: "Crunchy Chocolate" },
-    desc: { ar: "شوكولاتة مقرمشة بحشوة الكراميل", en: "Crunchy chocolate with caramel filling" },
-    cal: 70,
-    price: 13.99,
-    img: crunchy,
-  },
+  { id: "black-small", category: "coffee", name: { ar: "قهوة سوداء، صغير", en: "Black Coffee, Small" }, desc: hotCold, cal: 2, price: 4.9, img: blackSmall },
+  { id: "black-big", category: "coffee", name: { ar: "قهوة سوداء، كبير", en: "Black Coffee, Big" }, desc: hotCold, cal: 3, price: 6.9, img: blackLarge },
+  { id: "coffee-box", category: "coffee", name: { ar: "جيك قهوة", en: "Coffee Box" }, desc: { ar: "2 لتر", en: "2 liters" }, price: 74, img: coffeeBox },
+
+  { id: "hibiscus-small", category: "cold", name: { ar: "كركديه صغير", en: "Small Cold Hibiscus" }, cal: 4, price: 11.9 },
+  { id: "hibiscus-big", category: "cold", name: { ar: "كركديه كبير", en: "Big Cold Hibiscus" }, cal: 7, price: 12.9 },
+  { id: "iced-tea", category: "cold", name: { ar: "آيس تي", en: "Cold Tea" }, cal: 12.9, price: 12.9 },
+  { id: "mojito", category: "cold", name: { ar: "موهيتو", en: "Mojito" }, cal: 38, price: 12.9 },
+  { id: "matcha-frappuccino", category: "cold", name: { ar: "فرابتشينو ماتشا", en: "Matcha Frappuccino" }, cal: 320, price: 13.9 },
+
+  { id: "cookie", category: "sweets", name: { ar: "كوكيز", en: "Cookie" }, cal: 501, price: 9.9, img: cookie },
+  { id: "crunchy", category: "sweets", name: { ar: "كرانشي شوكولاتة", en: "Crunchy Chocolate" }, cal: 79, price: 13.99, img: crunchy },
+  { id: "pudding", category: "sweets", name: { ar: "بودينق الشوكولاتة", en: "Chocolate Pudding" }, cal: 119, price: 11.99, img: chocPudding },
+  { id: "french-toast", category: "sweets", name: { ar: "فرنش توست", en: "French Toast" }, cal: 640, price: 15.99, img: frenchToast },
+  { id: "crunchy-box", category: "sweets", name: { ar: "بوكس كرانشي", en: "Crunchy Box" }, desc: { ar: "30 قطعة", en: "30 pieces" }, price: 93, img: crunchyBox },
+
+  { id: "ethiopian", category: "beans", name: { ar: "إثيوبي", en: "Ethiopian" }, desc: beans, cal: 100, price: 39 },
+  { id: "colombian", category: "beans", name: { ar: "كولومبي", en: "Colombian" }, desc: beans, cal: 100, price: 38 },
+  { id: "brazilian", category: "beans", name: { ar: "البرازيل", en: "Brazil" }, desc: beans, cal: 100, price: 37 },
 ];
