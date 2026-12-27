@@ -28,7 +28,7 @@ function PayNote({ t }) {
   );
 }
 
-function CartDetails({ lines, total, count, lang, t, onSetQty, onDone }) {
+function CartDetails({ lines, total, count, lang, t, onSetQty, onPlaced, onDone }) {
   const [step, setStep] = useState("cart");
   const [name, setName] = useState("");
   const [mode, setMode] = useState("table");
@@ -45,6 +45,7 @@ function CartDetails({ lines, total, count, lang, t, onSetQty, onDone }) {
     if (nameMissing || tableMissing) return;
     setOrder({ number: Math.floor(100 + Math.random() * 900), name: name.trim(), mode, table: table.trim(), total, count });
     setStep("done");
+    onPlaced();
   };
 
   if (step === "done" && order) {
@@ -88,7 +89,7 @@ function CartDetails({ lines, total, count, lang, t, onSetQty, onDone }) {
 
         <div className="min-h-0 space-y-5 overflow-y-auto px-6 pb-4 pt-4">
           <div>
-            <label htmlFor="order-name" className="text-sm font-semibold text-plum-900">{t.yourName}</label>
+            <label htmlFor="order-name" className="block text-sm font-semibold text-plum-900">{t.yourName}</label>
             <input
               id="order-name"
               value={name}
@@ -124,7 +125,7 @@ function CartDetails({ lines, total, count, lang, t, onSetQty, onDone }) {
 
           {mode === "table" && (
             <div>
-              <label htmlFor="order-table" className="text-sm font-semibold text-plum-900">{t.tableNumber}</label>
+              <label htmlFor="order-table" className="block text-sm font-semibold text-plum-900">{t.tableNumber}</label>
               <input
                 id="order-table"
                 value={table}

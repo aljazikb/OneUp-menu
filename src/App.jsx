@@ -226,10 +226,8 @@ function App() {
           lang={lang}
           t={t}
           onSetQty={setQty}
-          onDone={() => {
-            setCart({});
-            setCartOpen(false);
-          }}
+          onPlaced={() => setCart({})}
+          onDone={() => setCartOpen(false)}
         />
       </Sheet>
     </div>
